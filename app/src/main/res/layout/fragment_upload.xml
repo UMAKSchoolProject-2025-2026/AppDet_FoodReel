@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bottom_sheet_background">
+    <!--
+        ScrollView wraps everything so the user can scroll
+        down to reach the Post button even on smaller screens
+        or when the keyboard is open
+        the background moves here from the LinearLayout
+        since ScrollView is now the root
+    -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- drag handle -->
+        <View
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:background="#CCCCCC"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="New Post"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- video preview box -->
+        <FrameLayout
+            android:id="@+id/flVideoPreview"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:background="#F0F0F0"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/tvPickVideo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="Tap to pick a video"
+                android:textColor="#888888"/>
+
+            <ImageView
+                android:id="@+id/ivThumbnail"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:visibility="gone"/>
+
+        </FrameLayout>
+
+        <!-- dish name -->
+        <EditText
+            android:id="@+id/etDishName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Dish name"
+            android:inputType="text"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- price -->
+        <EditText
+            android:id="@+id/etPrice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Price"
+            android:inputType="numberDecimal"
+            android:layout_marginBottom="12dp"/>
+        <!--
+            numberDecimal keyboard since we're storing
+            just the number without the peso sign
+        -->
+
+        <!-- description -->
+        <EditText
+            android:id="@+id/etDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Description"
+            android:inputType="textMultiLine"
+            android:minLines="2"
+            android:maxLines="4"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- tags label -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tags"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- tags chip group -->
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupTags"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:singleSelection="false"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- post button -->
+        <Button
+            android:id="@+id/btnPost"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Post"
+            android:layout_marginBottom="24dp"/>
+        <!--
+            extra bottom margin so the button isn't
+            right at the edge when scrolled all the way down
+        -->
+
+    </LinearLayout>
+
+</ScrollView>

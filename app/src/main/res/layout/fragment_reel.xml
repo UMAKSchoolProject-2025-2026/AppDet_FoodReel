@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+    <!--
+        ConstraintLayout lets us position overlay elements
+        precisely on top of the video player
+        black background so there's no white flash between reels
+    -->
+
+    <!-- the actual video player view -->
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/playerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:use_controller="false"
+        app:resize_mode="fit"/>
+    <!--
+        use_controller="false" hides the default playback controls
+        we don't want play/pause buttons visible on a reel
+        resize_mode="zoom" fills the screen like TikTok
+        cropping the sides slightly rather than letterboxing
+    -->
+
+    <!-- dark gradient at the bottom so text is readable over video -->
+    <View
+        android:id="@+id/gradientOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="350dp"
+        android:background="@drawable/gradient_bottom"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+    <!--
+        a dark fade from transparent to black at the bottom
+        makes white text readable regardless of video content
+        we'll create gradient_bottom.xml in drawable after this
+    -->
+
+    <!-- dish name / caption -->
+    <TextView
+        android:id="@+id/tvCaption"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Dish Name"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="72dp"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintBottom_toTopOf="@id/tvPrice"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnLike"/>
+    <!--
+        width="0dp" with start/end constraints means
+        "fill the available space between those constraints"
+        marginEnd="72dp" leaves room for the like button on the right
+    -->
+
+    <!-- price -->
+    <TextView
+        android:id="@+id/tvPrice"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="₱0"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintBottom_toTopOf="@id/chipGroupReel"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <!-- tags chips row at the bottom -->
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/chipGroupReel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="72dp"
+        android:layout_marginBottom="16dp"
+        app:singleSelection="false"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnLike"/>
+    <!--
+        chips show the tags for this reel e.g. Chicken, Spicy
+        they're read-only here unlike the upload form
+    -->
+
+    <!-- like button on the right side -->
+    <LinearLayout
+        android:id="@+id/btnLike"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="24dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <ImageButton
+            android:id="@+id/ibLike"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@android:drawable/btn_star_big_off"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Like"/>
+        <!--
+            btn_star_big_off is a built in Android drawable
+            we'll swap it for btn_star_big_on when liked
+            selectableItemBackgroundBorderless gives the
+            ripple effect on tap without a visible background
+        -->
+
+        <TextView
+            android:id="@+id/tvLikeCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Like"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"/>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
