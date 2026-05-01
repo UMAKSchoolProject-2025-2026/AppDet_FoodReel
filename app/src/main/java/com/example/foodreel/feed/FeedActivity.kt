@@ -50,6 +50,14 @@ class FeedActivity : AppCompatActivity() {
     private val videoPool by lazy { VideoPool(ReelRepository()) }
     private val authRepository by lazy { AuthRepository() }
 
+    private val uploadCompleteReceiver = object : android.content.BroadcastReceiver() {
+        override fun onReceive(context: android.content.Context?, intent: android.content.Intent?) {
+            // called when UploadBottomSheet reports a successful upload
+            // reload the feed from scratch so the new video appears
+            refreshFeed()
+        }
+    }
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -251,6 +259,21 @@ class FeedActivity : AppCompatActivity() {
         }
     }
 
+    private fun refreshFeed() {
+        // stop all players and clear everything
+        playerPool.forEach { it.stop(); it.clearMediaItems() }
+        playerCache.clear()
+        playerListeners.clear()
+
+        // clear the reel list and reset the adapter
+        reelList.clear()
+        adapter.notifyDataSetChanged()
+
+        // reload from scratch
+        loadInitialReels()
+        Log.d("FeedActivity", "Feed refreshed after upload")
+    }
+
     // ── Lifecycle ────────────────────────────────────────────────────────────
 
     override fun onStart() {
@@ -260,17 +283,25 @@ class FeedActivity : AppCompatActivity() {
         }
     }
 
-    override fun onPause() {
-        super.onPause()
-        // pause all players when app goes to background
-        playerPool.forEach { it.pause() }
-    }
-
     override fun onResume() {
         super.onResume()
+        androidx.localbroadcastmanager.content.LocalBroadcastManager
+            .getInstance(this)
+            .registerReceiver(
+                uploadCompleteReceiver,
+                android.content.IntentFilter("UPLOAD_COMPLETE")
+            )
         if (reelList.isNotEmpty()) {
             updatePlayerAssignment(viewPager.currentItem)
         }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        androidx.localbroadcastmanager.content.LocalBroadcastManager
+            .getInstance(this)
+            .unregisterReceiver(uploadCompleteReceiver)
+        playerPool.forEach { it.pause() }
     }
 
     override fun onStop() {

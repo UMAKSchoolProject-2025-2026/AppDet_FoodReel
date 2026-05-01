@@ -20,9 +20,8 @@ class UploadRepository(private val context: Context) {
     // Context is Android's way of accessing device resources like files
 
     private val supabase = App.supabase
-    private val scope = CoroutineScope(Dispatchers.IO)
     fun fetchTags(onResult: (List<TagRow>, String?) -> Unit) {
-        scope.launch {
+        CoroutineScope(Dispatchers.IO).launch {
             try {
                 val tags = supabase.postgrest["tags"]
                     .select()
@@ -62,7 +61,7 @@ class UploadRepository(private val context: Context) {
             return
         }
 
-        scope.launch {
+        CoroutineScope(Dispatchers.IO).launch {
             try {
                 // Step 1 — read the video bytes directly, no conversion needed
                 // landscape videos never reach here — they go through ConversionWorker

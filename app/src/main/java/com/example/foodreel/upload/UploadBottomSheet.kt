@@ -209,6 +209,12 @@ class UploadBottomSheet : BottomSheetDialogFragment() {
             selectedTagIds = selectedTagIds
         ) { success, errorMessage ->
             if (success) {
+                // notify FeedActivity to refresh
+                androidx.localbroadcastmanager.content.LocalBroadcastManager
+                    .getInstance(requireContext())
+                    .sendBroadcast(
+                        android.content.Intent("UPLOAD_COMPLETE")
+                    )
                 Toast.makeText(requireContext(), "Posted!", Toast.LENGTH_SHORT).show()
                 dismiss()
             } else {

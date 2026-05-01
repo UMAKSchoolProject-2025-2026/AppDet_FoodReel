@@ -87,6 +87,14 @@ class ConversionWorker(
 
             Log.d(TAG, "Background upload complete: $videoId")
             showDoneNotification(success = true)
+
+            // notify feed to refresh via broadcast
+            val intent = android.content.Intent("UPLOAD_COMPLETE")
+            androidx.localbroadcastmanager.content.LocalBroadcastManager
+                .getInstance(context)
+                .sendBroadcast(intent)
+
+
             Result.success()
 
         } catch (e: Exception) {
